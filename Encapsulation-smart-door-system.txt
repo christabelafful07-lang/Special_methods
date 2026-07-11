@@ -1,0 +1,32 @@
+Jennifer, [Jul 11, 2026 at 16:26]
+class Staff:
+    def __init__(self, s_name, access_code):
+        self.s_name = s_name
+        self.__access_code = access_code  # Private attribute
+
+    @property
+    def access_code(self):
+        """View the access code (Getter)"""
+        # Logic for authorization could be added here
+        return self.__access_code
+
+    @access_code.setter
+    def access_code(self, new_code):
+        """Update the access code after validating length (Setter)"""
+        if len(str(new_code)) >= 4:  # Example: validating minimum length of 4
+            self.__access_code = new_code
+            print("Access code updated successfully.")
+        else:
+            print("Error: Access code is too short!")
+
+    def display_info(self):
+        """Display staff information"""
+        print(f"Staff Name: {self.s_name}")
+        print(f"Access Code: {self.access_code}")
+
+# Example Usage:
+staff1 = Staff("John Doe", "A123")
+staff1.display_info()
+
+# Updating code via the setter
+staff1.access_code = "B5678"
